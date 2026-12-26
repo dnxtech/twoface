@@ -1,6 +1,7 @@
 # Nym routing report
 
-Source IP without the mixnet: (redacted; the companion refuses to start unless it differs). Through the mixnet: 37.221.x.x.
+Source IP without the mixnet: 110.x.x.x. Through the mixnet: 185.x.x.x (latency run below; only the first octet is shown).
+In the live session tabled next, the mixnet address was 37.221.x.x.
 
 | Flow | Host | Route | Reason | Count | Median ms | Failed |
 |---|---|---|---|---|---|---|
@@ -19,11 +20,28 @@ Source IP without the mixnet: (redacted; the companion refuses to start unless i
 | the browser loading the dApp | the dApp's hosts | clearnet | it is the thing under test, not a Twoface request | | | |
 | the wallet extension's own services | wallet vendor | clearnet | outside Twoface's control | | | |
 
+## Latency with and without the mixnet
+
+Same requests, same machine, 2026-12-26. Median of 5 after one warm-up request. `node companion/src/latency.ts` repeats it.
+
+| Flow | Without mixnet, ms | Through mixnet, ms |
+|---|---|---|
+| RPC `eth_blockNumber` (BSC testnet) | 176 | 688 |
+| RPC `eth_getCode`, the registry (BSC testnet) | 175 | 1275 |
+| stranger page fetch, hosted demo | 341 | 920 |
+| stranger script fetch, hosted demo | 342 | 1107 |
+| stranger page fetch, news.ycombinator.com | 249 | 10794 |
+
+Direct requests are made first, because the guard below refuses new direct connections once the tunnel is up. They are
+measurements only; Twoface itself never sends these flows outside the mixnet. One run on one network: indicative.
+
 ## Bypass prevention
 
 After tunnel set-up the companion destroys any new TCP socket to a host or address it did not use during set-up
 (Node's `net.client.socket` diagnostics channel). UDP is not covered.
-Blocked attempts in this run: 0.
+Blocked attempts in this run: 0, and 0 in the latency run.
+The guard is shown refusing a new connection in `companion/test/flows.test.ts`
+("the guard allows set-up peers and destroys anything new afterwards").
 
 ## How this run was produced
 

@@ -62,6 +62,29 @@ targeted verdict, because a mixnet visitor cannot reach your `localhost`; the re
 
 The first time a protected page is opened in a tab, Twoface may reload it once so that it sees every script.
 
+## Who it is for
+
+Buyers on meme-token launch pages, who connect a wallet to a new site in a hurry and have no way to tell that the code
+they were served differs from everyone else's.
+
+## Why it matters
+
+For BNB Chain and launch platforms such as Four.Meme, a hacked or cloned launch page drains the buyers and costs the
+platform their trust. Twoface protects the buyer without the site having to enrol, and lets a launchpad that does enrol
+publish its release hashes on BSC.
+
+## What is new
+
+Publishing code hashes is not new (see [Prior art](#prior-art)). What Twoface adds: it compares the code your tab
+actually ran with what an anonymous stranger is served over a mixnet, and ties the result to wallet signing and
+broadcast.
+
+## Credits
+
+Built on [`@nymproject/mix-fetch`](https://www.npmjs.com/package/@nymproject/mix-fetch) (Apache-2.0),
+[viem](https://viem.sh) (MIT), [parse5](https://github.com/inikulin/parse5) (MIT) and, for development,
+TypeScript (Apache-2.0) and `@types/node` (MIT). Contracts are built and tested with Foundry.
+
 ## Built at BNB Privacy Hackathon
 
 Tracks: Nym and Four.meme. All code was written during the event, from 2026-12-25. There is no prior work.

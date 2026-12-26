@@ -1,0 +1,36 @@
+# Nym routing report
+
+Source IP without the mixnet: (redacted; the companion refuses to start unless it differs). Through the mixnet: 195.238.x.x.
+
+| Flow | Host | Route | Reason | Count | Median ms | Failed |
+|---|---|---|---|---|---|---|
+| source IP check | api.ipify.org | clearnet | with and without proof for this report | 1 | 329 | 0 |
+| source IP check | api.ipify.org | mixnet | with and without proof for this report | 1 | 5893 | 0 |
+| RPC eth_blockNumber | data-seed-prebsc-1-s1.bnbchain.org:8545 | mixnet | wallet or registry JSON-RPC | 1 | 12650 | 0 |
+| RPC eth_call | data-seed-prebsc-1-s1.bnbchain.org:8545 | mixnet | wallet or registry JSON-RPC | 5 | 932 | 0 |
+| stranger page fetch | news.ycombinator.com | mixnet | the check itself | 1 | 16272 | 0 |
+| stranger script fetch | news.ycombinator.com | mixnet | the check itself | 1 | 940 | 0 |
+| RPC eth_sendRawTransaction | data-seed-prebsc-1-s1.bnbchain.org:8545 | mixnet | wallet or registry JSON-RPC | 1 | 804 | 0 |
+| RPC eth_getTransactionReceipt | data-seed-prebsc-1-s1.bnbchain.org:8545 | mixnet | wallet or registry JSON-RPC | 1 | 948 | 0 |
+| reach the mixnet (Nym API, gateway) | validator.nymtech.net, nym-exit.nkbblocks.com | clearnet | needed to build the tunnel | | | |
+| extension to companion, wallet to RPC proxy | 127.0.0.1 | loopback | never leaves this machine | | | |
+| the browser loading the dApp | the dApp's hosts | clearnet | it is the thing under test, not a Twoface request | | | |
+| the wallet extension's own services | wallet vendor | clearnet | outside Twoface's control | | | |
+
+## Bypass prevention
+
+After tunnel set-up the companion destroys any new TCP socket to a host or address it did not use during set-up
+(Node's `net.client.socket` diagnostics channel). UDP is not covered.
+Blocked attempts in this run: 0.
+
+## How this run was produced
+
+2026-12-26, BSC testnet. The companion was `node src/main.ts`, unmodified, on the public Nym mixnet. The extension ran
+unpacked in headless Chrome with the test wallet in `extension/test/fake-wallet` (not MetaMask). The demo ran on
+`localhost:3000`; the public site checked was `news.ycombinator.com`.
+
+- One real testnet purchase was signed by a script and handed to the companion's `/rpc`, which broadcast it over the
+  mixnet. The script looked up the nonce and gas price directly, which a wallet pointed at the proxy would not.
+- Publishing the release and deploying the contracts are the publisher's own steps and used the ordinary internet.
+- The first `eth_blockNumber` is the warm-up: the first request to a new host over the mixnet is slow.
+- A local address is never sent over the mixnet, so the local demo cannot be compared by a stranger until it is hosted.

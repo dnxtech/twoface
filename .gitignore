@@ -1,0 +1,8 @@
+node_modules/
+routing-report.md
+!docs/routing-report.md
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+.env
+*.log

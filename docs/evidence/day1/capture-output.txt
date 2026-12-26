@@ -1,0 +1,7 @@
+second fetch of /app.js from same IP: 361d44404172 clean
+scripts reported after late attach:
+   fda0ab613edf / len=18  
+   c1af1e9cc7ea /app.js len=46 DRAINER 
+   1661ce9d1141 / len=162  
+   21ea1b4878eb (no url: eval) len=37  EVAL
+   fe995e121d0a /lazy.js len=19  

@@ -7,10 +7,10 @@ Blocks a dApp that sends you code strangers don't get.
 
 ![The block page: code sent only to you](docs/images/block-page.png)
 
-*The block page, from a local run in which a direct fetch stood in for the mixnet stranger (simulated).*
+*The block page on the hosted demo: the stranger, over the real Nym mixnet, was served different code.*
 
-The demo is not hosted yet; you can [run it on your own computer](#try-the-demo-on-your-own-computer). Recorded results
-from the real mixnet and BSC testnet are in the [live run evidence](docs/evidence/live/RUN.md) and the
+**Live demo:** https://demo-production-bcbf3921.up.railway.app (a simulation on BSC testnet; [how to try it](#try-the-demo)).
+Recorded results from the real mixnet and BSC testnet are in the [live run evidence](docs/evidence/live/RUN.md) and the
 [Nym routing report](docs/routing-report.md).
 
 ## What it does
@@ -50,15 +50,15 @@ reads the code the tab ran.
 
 Stop the companion with Ctrl+C. It writes a routing report for the session to `companion/routing-report.md`.
 
-### Try the demo on your own computer
+### Try the demo
 
-```bash
-npm start --prefix demo
-```
+Protect `https://demo-production-bcbf3921.up.railway.app` in the extension options and open it. The clean page matches the
+release recorded on BSC testnet. Press **Target me**: the server now sends the drainer to you and only you, Twoface
+asks as a stranger over Nym, gets the clean code, and replaces the page. `/updated/` shows the other case, a bad
+release served to everyone, which only the on-chain record can catch.
 
-Protect `http://localhost:3000` in the extension options. A clean page matches the release recorded on BSC testnet.
-Press **Target me** (the page reloads), then **Buy**: the request is held, because a mixnet visitor cannot reach your `localhost`, so the
-code cannot be confirmed. The blocked "targeted" verdict needs the demo on a public address.
+To run the demo yourself, `npm start --prefix demo` serves it on `http://localhost:3000`. A local demo cannot show the
+targeted verdict, because a mixnet visitor cannot reach your `localhost`; the request is held instead.
 
 The first time a protected page is opened in a tab, Twoface may reload it once so that it sees every script.
 
@@ -176,21 +176,21 @@ demo's hostile server is a simulation on testnet with a worthless token, and it 
 
 ### Performance
 
-Measured over the public mixnet on 2026-12-26: the tunnel opens in about 30 seconds; a release match takes about 1
-second; comparing a small public site took about 20 seconds; a broadcast or a registry read takes about 1 second once
-warm, and the first request to a new host far longer. Throughput is about 8 KB/s, so a large dApp with several megabytes
+Measured over the public mixnet on 2026-12-26: the tunnel opens in about 30 seconds; a release match took 1 to 5
+seconds; the targeted verdict on the demo took 3 seconds; comparing a small public site took 20 to 30 seconds; a
+broadcast or a registry read takes 1 to 2 seconds once warm, and the first request to a new host far longer. Throughput is about 8 KB/s, so a large dApp with several megabytes
 of script takes many minutes unless its publisher records releases.
 
 ### Evidence
 
 - [Live run over the real mixnet](docs/evidence/live/RUN.md): matches, a testnet purchase broadcast through the mixnet,
-  a held attack, and the faults the runs found
+  a targeted visitor blocked, a bad release held, and the faults the runs found
 - [Nym routing report](docs/routing-report.md): each flow, its route and latency
 - [First-day probes](docs/evidence/day1/RESULTS.md): why Twoface compares the code the tab ran instead of fetching twice
 - [Deployments](docs/deployments.md): contracts and transactions on BSC testnet
 
-Not yet tested: the targeted case over the real mixnet (it needs a hosted demo), the whole flow with a real wallet and
-the installed extension, and pages with megabytes of script. MetaMask's provider was checked to accept the wallet hold.
+Not yet tested: the whole flow with a real wallet and the installed extension, and pages with megabytes of script.
+MetaMask's provider was checked to accept the wallet hold.
 
 ### Prior art
 

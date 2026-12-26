@@ -12,10 +12,14 @@ Publisher address for releases: `0xcCea8CF07421d5fce2e5Ff0ba3245f138Aa18f13`.
 | Release | Scripts | Transaction |
 |---|---|---|
 | `http://localhost:3000` | `app.js`, `page.js` | [0x86733ce0…](https://testnet.bscscan.com/tx/0x86733ce05df4c7306c8e2bb8fc5e3f272d577b21acd188c1a3a62d7cba87b3f1) |
+| `https://demo-production-bcbf3921.up.railway.app` | `app.js`, `page.js` | [0x28fd6152…](https://testnet.bscscan.com/tx/0x28fd6152fc67fae1773915166c32acabfe8627fa8f295f02077dfe2613b9598b) |
 
-A live purchase sent through the companion: [0x7da5eae3…](https://testnet.bscscan.com/tx/0x7da5eae3db8d23401ffaf240f6126f2432a082df5128440db60e8c890a88fb1e).
+A live purchase sent through the companion: [0x508388ac…](https://testnet.bscscan.com/tx/0x508388ac401b61daa8ee6d1765dcc6d915d006ad33883aabb77acc091b311c9b).
 
 ## Demo host
 
-Not hosted yet. After uploading, publish the release for the new origin and add it to `companion/twoface.config.json`:
-`scripts/host-demo.sh` does the upload and prints both commands.
+https://demo-production-bcbf3921.up.railway.app (Railway, `demo/` folder only). The attack on it is a simulation: it targets only a visitor who presses
+"Target me", for 10 minutes, and `/updated/` serves the bad release to everyone who opens it.
+
+`scripts/host-demo.sh` repeats the upload. For a new address, publish its release and add it to
+`companion/twoface.config.json`; the script prints both commands.

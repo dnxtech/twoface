@@ -3,6 +3,7 @@
   "rpcUrl": "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
   "registry": "0xe7f3Be296734f850Eb65C120D3e3463540f48B8E",
   "publishers": {
-    "http://localhost:3000": "0xcCea8CF07421d5fce2e5Ff0ba3245f138Aa18f13"
+    "http://localhost:3000": "0xcCea8CF07421d5fce2e5Ff0ba3245f138Aa18f13",
+    "https://demo-production-bcbf3921.up.railway.app": "0xcCea8CF07421d5fce2e5Ff0ba3245f138Aa18f13"
   }
 }

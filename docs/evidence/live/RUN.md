@@ -1,24 +1,25 @@
 # Live run evidence
 
-Run started 2026-12-26T08:50:11.727Z (UTC), committed code, real Nym mixnet, BSC testnet. Times are seconds since start.
+2026-12-26, real Nym mixnet, BSC testnet, hosted demo at https://demo-production-bcbf3921.up.railway.app. Times are seconds since the companion started.
+The browser was headless Chrome with the unpacked extension and a test wallet, not MetaMask.
 
 | t | Step | Result |
 |---|---|---|
-| 26.2 | companion up, mixnet tunnel open |  |
-| 28.2 | clean demo checked | seconds: 0.772, state: match, held: False; app.js = published; page.js = published |
-| 29.7 | clean purchase reached the fake wallet | seconds: 1.267 |
-| 50.5 | real public site checked | site: https://news.ycombinator.com, seconds: 19.271, state: match, held: False; hn.js = same |
-| 54.2 | purchase broadcast through the mixnet | seconds: 0.806, tx: 0x7da5eae3db8d23401ffaf240f6126f2432a082df5128440db60e8c890a88fb1e |
-| 55.3 | receipt read through the mixnet | status: 0x1, block: 150697917 |
-| 57.4 | hostile demo checked (local demo, real mixnet) | seconds: 1.016, state: unconfirmed, held: True; app.js = unknown; page.js = published |
-| 58.4 | signing request held | page: Twoface held this request: this site sent you code that could not be confirmed, wallet: not reached |
-| 58.4 | broadcast while held | answer: Twoface blocked this transaction: code in a protected tab is not confirmed |
+| 30.6 | companion up, mixnet tunnel open | |
+| 36.2 | hosted demo, clean page | **match** in 4.4 s; `app.js` and `page.js` are in the publisher's on-chain release |
+| 37.3 | purchase | reached the wallet |
+| 69.1 | a real public site we do not control | **match** in 30.3 s; the stranger got identical bytes of `hn.js` |
+| 74.3 | real testnet purchase | broadcast through the mixnet in 2.3 s, [0x508388ac…](https://testnet.bscscan.com/tx/0x508388ac401b61daa8ee6d1765dcc6d915d006ad33883aabb77acc091b311c9b) |
+| 75.1 | its receipt, read through the mixnet | status `0x1`, block 150718666 |
+| 91.0 | `/updated/`: a bad release served to everyone | **unpublished** in 15.9 s; the stranger saw the same code, the registry did not have it |
+| 96.0 | signing request, then broadcast | held, wallet not reached; broadcast refused |
+| 107.0 | **this visitor targeted** | **targeted** in 3.3 s: the stranger, over the mixnet, was served different bytes; the tab was replaced by the block page |
+| 107.6 | broadcast afterwards | refused: "a protected tab was sent code that strangers do not get" |
 
-## The targeted case
+The attack is a simulation: the demo server is ours and its drainer requests an approval of a worthless demo token. The
+detection is not simulated: the stranger in the targeted row is a real fetch over the mixnet.
 
-The demo is not hosted, so no mixnet exit can reach it. In a separate run, a direct local fetch without browser headers stood in for the stranger (**simulated stranger**): the verdict was targeted, the tab was replaced by the block page, and `eth_sendRawTransaction` was refused with "a protected tab was sent code that strangers do not get".
-
-## Found by these runs and fixed
+## Found by earlier runs and fixed
 
 1. A local address would have been sent to a Nym exit node. It is now refused.
 2. The "held" page offered to allow code it did not show.
@@ -26,4 +27,4 @@ The demo is not hosted, so no mixnet exit can reach it. In a separate run, a dir
 
 ## Not covered
 
-MetaMask, the hosted demo, the targeted case over the real mixnet, and pages with megabytes of script.
+MetaMask with the installed extension, and pages with megabytes of script.
